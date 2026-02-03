@@ -93,78 +93,81 @@ const steps = [
   },
   {
     number: "03",
-    title: "Chat, Ask, and Execute",
+    title: "Describe What You Need",
     description:
-      "Use natural language to get answers, run quick actions, or create automations. Three powerful modes, one simple interface.",
+      "Tell the agent your goal in plain English. It asks clarifying questions, then builds the automation — no boxes to drag, no steps to configure.",
     icon: IconMessageChatbot,
     visual: (
       <div className="space-y-3">
-        {/* Chat Feature */}
+        {/* Agent Question */}
         <motion.div
           initial={{ opacity: 0, x: -10 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          className="rounded-lg border border-cyan-500/30 bg-cyan-500/10 p-3"
+          className="rounded-lg border border-violet-500/30 bg-violet-500/10 p-3"
         >
           <div className="flex items-center gap-2 mb-2">
-            <IconBrain className="h-4 w-4 text-cyan-400" />
-            <span className="text-xs font-medium text-cyan-400">AI Chat</span>
+            <IconBrain className="h-4 w-4 text-violet-400" />
+            <span className="text-xs font-medium text-violet-400">Agent asks</span>
           </div>
-          <p className="text-xs text-muted-foreground">&quot;What&apos;s our MRR this quarter?&quot;</p>
+          <p className="text-xs text-muted-foreground">&quot;Which CRM are you using for leads?&quot;</p>
         </motion.div>
-        {/* Quick Action Feature */}
+        {/* User Response */}
         <motion.div
-          initial={{ opacity: 0, x: -10 }}
+          initial={{ opacity: 0, x: 10 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.15 }}
-          className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3"
+          className="ml-4 rounded-lg border border-cyan-500/30 bg-cyan-500/10 p-3"
         >
-          <div className="flex items-center gap-2 mb-2">
-            <IconBolt className="h-4 w-4 text-amber-400" />
-            <span className="text-xs font-medium text-amber-400">Quick Action</span>
-          </div>
-          <p className="text-xs text-muted-foreground">&quot;Schedule standup via Google Meet&quot;</p>
+          <p className="text-xs text-cyan-300">&quot;HubSpot, sync to Sheets weekly&quot;</p>
         </motion.div>
-        {/* Workflow Feature */}
+        {/* Building indicator */}
         <motion.div
           initial={{ opacity: 0, x: -10 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.3 }}
-          className="rounded-lg border border-violet-500/30 bg-violet-500/10 p-3"
+          className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3"
         >
-          <div className="flex items-center gap-2 mb-2">
-            <IconGitBranch className="h-4 w-4 text-violet-400" />
-            <span className="text-xs font-medium text-violet-400">Workflow</span>
+          <div className="flex items-center gap-2 mb-1">
+            <IconGitBranch className="h-4 w-4 text-emerald-400" />
+            <span className="text-xs font-medium text-emerald-400">Building workflow</span>
           </div>
-          <p className="text-xs text-muted-foreground">&quot;Send daily reports to Slack&quot;</p>
+          <p className="text-[10px] text-muted-foreground">Self-healing • Security reviewed</p>
         </motion.div>
       </div>
     ),
   },
   {
     number: "04",
-    title: "Watch the Magic",
+    title: "Sit Back, Agent Handles It",
     description:
-      "See AI answers appear, actions execute instantly, and workflows run on autopilot. Your entire team&apos;s automation library grows.",
+      "Workflows run on autopilot. When something breaks, the agent self-heals. When you want changes, just say them in natural language.",
     icon: IconSparkles,
     visual: (
       <div className="space-y-3">
-        {/* Active Chat Response */}
+        {/* Workflow Running */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="rounded-lg border border-cyan-500/20 bg-card/30 p-3"
+          className="rounded-lg border border-violet-500/20 bg-card/30 p-3"
         >
-          <div className="flex items-center gap-2 text-xs text-cyan-400 mb-1">
-            <div className="h-1.5 w-1.5 rounded-full bg-cyan-500" />
-            Chat Response
+          <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center gap-2 text-xs text-violet-400">
+              <div className="h-1.5 w-1.5 rounded-full bg-green-500" />
+              Running: Lead Enrichment
+            </div>
+            <span className="text-xs text-muted-foreground">12 today</span>
           </div>
-          <p className="text-xs text-muted-foreground">Q1 MRR: $847K (+12%)</p>
+          <div className="flex gap-1">
+            <div className="h-1 flex-1 rounded-full bg-violet-500/50" />
+            <div className="h-1 flex-1 rounded-full bg-green-500/50" />
+            <div className="h-1 flex-1 rounded-full bg-violet-500/20" />
+          </div>
         </motion.div>
-        {/* Quick Action Executing */}
+        {/* Self-Heal Event */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -174,30 +177,23 @@ const steps = [
         >
           <div className="flex items-center gap-2 text-xs text-amber-400 mb-1">
             <div className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-500" />
-            Action Complete
+            Self-Healed
           </div>
-          <p className="text-xs text-muted-foreground">Meeting scheduled 3 PM ✓</p>
+          <p className="text-xs text-muted-foreground">API timeout → Added retry logic ✓</p>
         </motion.div>
-        {/* Workflows Running */}
+        {/* Natural Language Control */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.3 }}
-          className="rounded-lg border border-violet-500/20 bg-card/30 p-3"
+          className="rounded-lg border border-cyan-500/20 bg-card/30 p-3"
         >
-          <div className="flex items-center justify-between mb-2">
-            <div className="flex items-center gap-2 text-xs text-violet-400">
-              <div className="h-1.5 w-1.5 rounded-full bg-green-500" />
-              Active Workflows
-            </div>
-            <span className="text-xs text-muted-foreground">3 running</span>
+          <div className="flex items-center gap-2 text-xs text-cyan-400 mb-1">
+            <div className="h-1.5 w-1.5 rounded-full bg-cyan-500" />
+            You said: &quot;Make it run hourly&quot;
           </div>
-          <div className="flex gap-1">
-            <div className="h-1 flex-1 rounded-full bg-violet-500/50" />
-            <div className="h-1 flex-1 rounded-full bg-violet-500/30" />
-            <div className="h-1 flex-1 rounded-full bg-violet-500/20" />
-          </div>
+          <p className="text-xs text-muted-foreground">Schedule updated → Hourly ✓</p>
         </motion.div>
       </div>
     ),

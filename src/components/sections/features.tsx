@@ -15,43 +15,49 @@ import Link from "next/link";
 
 const features = [
   {
-    category: "Workflows",
-    title: "Automated Workflows",
+    category: "Agentic Workflows",
+    title: "Self-Building Automations",
     description:
-      "Create powerful automations with natural language. Just describe what you want, and HiveBrain builds the workflow for you.",
+      "Unlike Zapier or n8n, you don't drag boxes or configure steps. Describe your outcome, and our AI agent figures out the logic, writes the code, and fixes itself when things break.",
     icon: IconGitBranch,
     color: "from-violet-500 to-purple-600",
     link: "/features/workflows",
     examples: [
-      "Send daily sales report to Slack every morning",
-      "Sync new HubSpot leads to Google Sheets",
-      "Create Jira ticket when customer support email arrives",
+      "When a lead comes in, enrich it, score it, and route to the right rep",
+      "Monitor my inbox and create tickets when customers report bugs",
+      "Sync meeting transcripts to Notion and extract action items",
     ],
     image: (
       <div className="relative h-48 w-full overflow-hidden rounded-xl bg-gradient-to-br from-violet-500/10 to-purple-600/10 p-4">
-        <div className="space-y-3">
-          <div className="flex items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-500/20">
-              <span className="text-lg">📊</span>
+        <div className="space-y-2">
+          {/* Agent thinking */}
+          <div className="flex items-start gap-2">
+            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-violet-500/30">
+              <span className="text-xs">🤖</span>
             </div>
-            <div className="h-2 w-24 rounded-full bg-violet-500/30" />
-            <div className="ml-auto h-2 w-2 rounded-full bg-green-500" />
-          </div>
-          <div className="ml-4 border-l-2 border-dashed border-violet-500/30 pl-7 pt-2">
-            <div className="flex items-center gap-3">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-500/20">
-                <span className="text-lg">🔄</span>
-              </div>
-              <div className="h-2 w-20 rounded-full bg-violet-500/30" />
+            <div className="rounded-lg bg-violet-500/10 px-2 py-1.5">
+              <p className="text-[10px] text-violet-200/80">What CRM do you use? HubSpot or Salesforce?</p>
             </div>
           </div>
-          <div className="ml-4 border-l-2 border-dashed border-violet-500/30 pl-7">
-            <div className="flex items-center gap-3">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-500/20">
-                <span className="text-lg">💬</span>
-              </div>
-              <div className="h-2 w-16 rounded-full bg-violet-500/30" />
+          {/* User response */}
+          <div className="flex justify-end">
+            <div className="rounded-lg bg-violet-500/20 px-2 py-1.5">
+              <p className="text-[10px] text-violet-300">HubSpot</p>
             </div>
+          </div>
+          {/* Agent building */}
+          <div className="flex items-center gap-2 text-[10px] text-violet-200/60">
+            <motion.div
+              className="h-1.5 w-1.5 rounded-full bg-violet-500"
+              animate={{ opacity: [1, 0.3, 1] }}
+              transition={{ duration: 1, repeat: Infinity }}
+            />
+            Building workflow... connecting HubSpot API
+          </div>
+          {/* Self-heal indicator */}
+          <div className="mt-1 flex items-center gap-1.5 rounded bg-green-500/10 px-2 py-1">
+            <div className="h-1.5 w-1.5 rounded-full bg-green-500" />
+            <span className="text-[9px] text-green-400">Self-healing enabled</span>
           </div>
         </div>
         <motion.div
@@ -151,21 +157,21 @@ const features = [
 
 const additionalFeatures = [
   {
-    title: "Natural Language First",
+    title: "Self-Healing Workflows",
     description:
-      "No coding required. Just describe what you want in plain English and watch it happen.",
-    icon: IconMessages,
-  },
-  {
-    title: "Smart Suggestions",
-    description:
-      "AI learns your patterns and proactively suggests workflows and optimizations.",
+      "When something breaks, the agent debugs, fixes its own code, and learns to prevent future errors. You just approve.",
     icon: IconWand,
   },
   {
-    title: "Real-time Execution",
+    title: "AI Security Review",
     description:
-      "Watch your actions execute in real-time with full transparency into each step.",
+      "Every change is reviewed for vulnerabilities. Set guardrails like \"never expose customer phone numbers\" in plain English.",
+    icon: IconMessages,
+  },
+  {
+    title: "Instant API Connections",
+    description:
+      "Say what tool you want, agent handles auth, headers, pagination, and retries. No docs required.",
     icon: IconRocket,
   },
 ];
